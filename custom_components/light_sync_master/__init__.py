@@ -39,6 +39,7 @@ from .const import (
     CONF_AREA_CONFIG,
     CONF_BRIGHTNESS_MODE,
     CONF_BRIGHTNESS_VALUE,
+    CONF_LIGHT_CONFIG,
     CONF_MASTER_NAME,
     CONF_PER_AREA_TOGGLES,
     CONF_REACTIVATE_ENABLED,
@@ -462,15 +463,15 @@ class LightSyncCoordinator:
             )
             return
 
-        # build service data from master state, applying this slave's area config
-        area_cfg = self._area_sync_config(self.area_id_for_entity(slave_entity_id))
-        service_data = self._build_sync_service_data(master_state, area_cfg)
+        # build service data from master state, applying this slave's config
+        sync_cfg = self._slave_sync_config(slave_entity_id)
+        service_data = self._build_sync_service_data(master_state, sync_cfg)
         service_data[ATTR_ENTITY_ID] = slave_entity_id
 
-        # if the area masks out every synced attribute there is nothing to send
+        # if the config masks out every synced attribute there is nothing to send
         if len(service_data) <= 2:  # only transition + entity_id
             _LOGGER.debug(
-                "Slave %s: nothing to sync for its area config, skipping",
+                "Slave %s: nothing to sync for its config, skipping",
                 slave_entity_id
             )
             return
@@ -499,6 +500,20 @@ class LightSyncCoordinator:
         cfg = ((self.entry.options or {}).get(CONF_AREA_CONFIG) or {}).get(
             area_id or "", {}
         )
+        return self._with_defaults(cfg)
+
+    def _slave_sync_config(self, slave_entity_id: str) -> dict[str, Any]:
+        """Return the sync config of a slave: its own override, else its area."""
+        cfg = ((self.entry.options or {}).get(CONF_LIGHT_CONFIG) or {}).get(
+            slave_entity_id
+        )
+        if cfg is not None:
+            return self._with_defaults(cfg)
+        return self._area_sync_config(self.area_id_for_entity(slave_entity_id))
+
+    @staticmethod
+    def _with_defaults(cfg: dict[str, Any]) -> dict[str, Any]:
+        """Fill the missing keys of a sync config."""
         return {
             CONF_SYNC_BRIGHTNESS: cfg.get(CONF_SYNC_BRIGHTNESS, DEFAULT_SYNC_BRIGHTNESS),
             CONF_SYNC_COLOR: cfg.get(CONF_SYNC_COLOR, DEFAULT_SYNC_COLOR),

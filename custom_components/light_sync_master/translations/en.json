@@ -39,7 +39,8 @@
           "modify_slaves": "Modify Slave Lights",
           "behavior": "Sync Behavior Settings",
           "advanced": "Advanced Options",
-          "areas": "Per-Area Sync"
+          "areas": "Per-Area Sync",
+          "lights": "Per-light sync"
         }
       },
       "modify_slaves": {
@@ -91,6 +92,28 @@
         "title": "Area: {area}",
         "description": "Choose what {area} follows and how its brightness behaves.",
         "data": {
+          "sync_brightness": "Follow brightness",
+          "sync_color": "Follow color",
+          "sync_color_temp": "Follow color temperature",
+          "brightness_mode": "Brightness mode",
+          "brightness_value": "Brightness value (%)"
+        },
+        "data_description": {
+          "brightness_value": "Used for Scale (percent of master) and Limit (max percent). Ignored for Follow."
+        }
+      },
+      "lights": {
+        "title": "Per-light sync",
+        "description": "Choose a light to configure.",
+        "data": {
+          "light_id": "Light"
+        }
+      },
+      "light_config": {
+        "title": "Light: {light}",
+        "description": "These settings override the room settings for {light}. Turn the override off to follow the room again.",
+        "data": {
+          "override": "Use custom settings for this light",
           "sync_brightness": "Follow brightness",
           "sync_color": "Follow color",
           "sync_color_temp": "Follow color temperature",

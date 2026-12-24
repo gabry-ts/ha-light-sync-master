@@ -28,6 +28,12 @@ CONF_SYNC_COLOR_TEMP: Final = "sync_color_temp"
 CONF_BRIGHTNESS_MODE: Final = "brightness_mode"
 CONF_BRIGHTNESS_VALUE: Final = "brightness_value"
 
+# per-light override of the area config, stored under CONF_LIGHT_CONFIG as
+# {entity_id: {same keys as an area config}}
+CONF_LIGHT_CONFIG: Final = "light_config"
+CONF_LIGHT_ID: Final = "light_id"
+CONF_LIGHT_OVERRIDE: Final = "override"
+
 # brightness modes for a following area
 BRIGHTNESS_MODE_FOLLOW: Final = "follow"  # same brightness as master
 BRIGHTNESS_MODE_SCALE: Final = "scale"    # master brightness * value%

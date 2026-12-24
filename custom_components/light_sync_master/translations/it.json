@@ -39,7 +39,8 @@
           "modify_slaves": "Modifica Luci Slave",
           "behavior": "Impostazioni Comportamento Sincronizzazione",
           "advanced": "Opzioni Avanzate",
-          "areas": "Sync per stanza"
+          "areas": "Sync per stanza",
+          "lights": "Sync per singola luce"
         }
       },
       "modify_slaves": {
@@ -91,6 +92,28 @@
         "title": "Stanza: {area}",
         "description": "Scegli cosa segue la stanza {area} e come si comporta la luminosità.",
         "data": {
+          "sync_brightness": "Segui luminosità",
+          "sync_color": "Segui colore",
+          "sync_color_temp": "Segui temperatura colore",
+          "brightness_mode": "Modalità luminosità",
+          "brightness_value": "Valore luminosità (%)"
+        },
+        "data_description": {
+          "brightness_value": "Usato per Scala (percento del master) e Limite (massimo percento). Ignorato per Segui."
+        }
+      },
+      "lights": {
+        "title": "Sync per singola luce",
+        "description": "Scegli una luce da configurare.",
+        "data": {
+          "light_id": "Luce"
+        }
+      },
+      "light_config": {
+        "title": "Luce: {light}",
+        "description": "Queste impostazioni valgono solo per {light} e superano quelle della stanza. Disattiva le impostazioni personalizzate per tornare a seguire la stanza.",
+        "data": {
+          "override": "Usa impostazioni personalizzate per questa luce",
           "sync_brightness": "Segui luminosità",
           "sync_color": "Segui colore",
           "sync_color_temp": "Segui temperatura colore",
