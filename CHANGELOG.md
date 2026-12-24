@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-24
+
+### Added
+- Per-light opt-out (Options → "Per-light sync"): turn brightness or color sync off for a single light.
+
+[1.5.0]: https://github.com/gabry-ts/ha-light-sync-master/releases/tag/v1.5.0
+
 ## [1.4.0] - 2026-08-02
 
 ### Added

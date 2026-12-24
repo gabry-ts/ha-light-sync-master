@@ -20,6 +20,8 @@ from .const import (
     CONF_AREA_ID,
     CONF_BRIGHTNESS_MODE,
     CONF_BRIGHTNESS_VALUE,
+    CONF_LIGHT_CONFIG,
+    CONF_LIGHT_ID,
     CONF_ENABLE_DEBUG_LOGGING,
     CONF_MASTER_NAME,
     CONF_PER_AREA_TOGGLES,
@@ -169,7 +171,7 @@ class LightSyncMasterOptionsFlow(config_entries.OptionsFlowWithReload):
         """Manage options - show menu."""
         return self.async_show_menu(
             step_id="init",
-            menu_options=["modify_slaves", "behavior", "areas", "advanced"],
+            menu_options=["modify_slaves", "behavior", "areas", "lights", "advanced"],
         )
 
     async def async_step_modify_slaves(
@@ -370,6 +372,63 @@ class LightSyncMasterOptionsFlow(config_entries.OptionsFlowWithReload):
                 ): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
             }),
             description_placeholders={"area": area_name},
+        )
+
+    async def async_step_lights(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entries.FlowResult:
+        """Pick which slave light gets its own sync settings."""
+        if user_input is not None:
+            self._light_id = user_input[CONF_LIGHT_ID]
+            return await self.async_step_light_config()
+
+        return self.async_show_form(
+            step_id="lights",
+            data_schema=vol.Schema({
+                vol.Required(CONF_LIGHT_ID): selector.EntitySelector(
+                    selector.EntitySelectorConfig(
+                        include_entities=self.config_entry.data.get(
+                            CONF_SLAVE_ENTITIES, []
+                        ),
+                    )
+                ),
+            }),
+        )
+
+    async def async_step_light_config(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entries.FlowResult:
+        """Choose what one light takes from the master."""
+        light_id = self._light_id
+        options = dict(self.config_entry.options)
+        light_config = dict(options.get(CONF_LIGHT_CONFIG) or {})
+
+        if user_input is not None:
+            if user_input[CONF_SYNC_BRIGHTNESS] and user_input[CONF_SYNC_COLOR]:
+                light_config.pop(light_id, None)
+            else:
+                light_config[light_id] = dict(user_input)
+            options[CONF_LIGHT_CONFIG] = light_config
+            return self.async_create_entry(title="", data=options)
+
+        current = light_config.get(light_id, {})
+        state = self.hass.states.get(light_id)
+
+        return self.async_show_form(
+            step_id="light_config",
+            data_schema=vol.Schema({
+                vol.Required(
+                    CONF_SYNC_BRIGHTNESS,
+                    default=current.get(CONF_SYNC_BRIGHTNESS, True),
+                ): cv.boolean,
+                vol.Required(
+                    CONF_SYNC_COLOR,
+                    default=current.get(CONF_SYNC_COLOR, True),
+                ): cv.boolean,
+            }),
+            description_placeholders={
+                "light": state.name if state else light_id
+            },
         )
 
     async def async_step_advanced(

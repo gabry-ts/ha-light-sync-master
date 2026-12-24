@@ -39,7 +39,8 @@
           "modify_slaves": "Modify Slave Lights",
           "behavior": "Sync Behavior Settings",
           "advanced": "Advanced Options",
-          "areas": "Per-Area Sync"
+          "areas": "Per-Area Sync",
+          "lights": "Per-light sync"
         }
       },
       "modify_slaves": {
@@ -99,6 +100,21 @@
         },
         "data_description": {
           "brightness_value": "Used for Scale (percent of master) and Limit (max percent). Ignored for Follow."
+        }
+      },
+      "lights": {
+        "title": "Per-light sync",
+        "description": "Choose a light to configure.",
+        "data": {
+          "light_id": "Light"
+        }
+      },
+      "light_config": {
+        "title": "Light: {light}",
+        "description": "Turn brightness or color sync off for {light}. The room settings still apply.",
+        "data": {
+          "sync_brightness": "Follow brightness",
+          "sync_color": "Follow color and temperature"
         }
       }
     },
