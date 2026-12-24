@@ -111,17 +111,10 @@
       },
       "light_config": {
         "title": "Luce: {light}",
-        "description": "Queste impostazioni valgono solo per {light} e superano quelle della stanza. Disattiva le impostazioni personalizzate per tornare a seguire la stanza.",
+        "description": "Disattiva luminosità o colore per {light}. Le impostazioni della stanza restano valide.",
         "data": {
-          "override": "Usa impostazioni personalizzate per questa luce",
           "sync_brightness": "Segui luminosità",
-          "sync_color": "Segui colore",
-          "sync_color_temp": "Segui temperatura colore",
-          "brightness_mode": "Modalità luminosità",
-          "brightness_value": "Valore luminosità (%)"
-        },
-        "data_description": {
-          "brightness_value": "Usato per Scala (percento del master) e Limite (massimo percento). Ignorato per Segui."
+          "sync_color": "Segui colore e temperatura"
         }
       }
     },

@@ -500,20 +500,6 @@ class LightSyncCoordinator:
         cfg = ((self.entry.options or {}).get(CONF_AREA_CONFIG) or {}).get(
             area_id or "", {}
         )
-        return self._with_defaults(cfg)
-
-    def _slave_sync_config(self, slave_entity_id: str) -> dict[str, Any]:
-        """Return the sync config of a slave: its own override, else its area."""
-        cfg = ((self.entry.options or {}).get(CONF_LIGHT_CONFIG) or {}).get(
-            slave_entity_id
-        )
-        if cfg is not None:
-            return self._with_defaults(cfg)
-        return self._area_sync_config(self.area_id_for_entity(slave_entity_id))
-
-    @staticmethod
-    def _with_defaults(cfg: dict[str, Any]) -> dict[str, Any]:
-        """Fill the missing keys of a sync config."""
         return {
             CONF_SYNC_BRIGHTNESS: cfg.get(CONF_SYNC_BRIGHTNESS, DEFAULT_SYNC_BRIGHTNESS),
             CONF_SYNC_COLOR: cfg.get(CONF_SYNC_COLOR, DEFAULT_SYNC_COLOR),
@@ -527,6 +513,19 @@ class LightSyncCoordinator:
                 CONF_BRIGHTNESS_VALUE, DEFAULT_BRIGHTNESS_VALUE
             ),
         }
+
+    def _slave_sync_config(self, slave_entity_id: str) -> dict[str, Any]:
+        """Return the area config of a slave, minus what this light opts out of."""
+        cfg = self._area_sync_config(self.area_id_for_entity(slave_entity_id))
+        light = ((self.entry.options or {}).get(CONF_LIGHT_CONFIG) or {}).get(
+            slave_entity_id, {}
+        )
+        if not light.get(CONF_SYNC_BRIGHTNESS, True):
+            cfg[CONF_SYNC_BRIGHTNESS] = False
+        if not light.get(CONF_SYNC_COLOR, True):
+            cfg[CONF_SYNC_COLOR] = False
+            cfg[CONF_SYNC_COLOR_TEMP] = False
+        return cfg
 
     @staticmethod
     def _apply_brightness(master_brightness: int, area_cfg: dict[str, Any]) -> int:

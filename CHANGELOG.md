@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.0] - 2026-12-24
 
 ### Added
-- Per-light sync settings (Options → "Per-light sync"): a single light can override its room, e.g. follow color but stay at 40% of the master brightness.
+- Per-light opt-out (Options → "Per-light sync"): turn brightness or color sync off for a single light.
 
 [1.5.0]: https://github.com/gabry-ts/ha-light-sync-master/releases/tag/v1.5.0
 
